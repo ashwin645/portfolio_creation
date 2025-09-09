@@ -1,0 +1,40 @@
+let testCases = [];
+
+function addTestCase() {
+const input = document.getElementById('testCaseInput');
+const name = input.value.trim();
+if (name) {
+testCases.push({name, passed: null});
+updateTestCaseList();
+input.value = '';
+}
+}
+
+function updateTestCaseList() {
+const list = document.getElementById('testCaseList');
+list.innerHTML = '';
+testCases.forEach(tc => {
+const li = document.createElement('li');
+li.textContent = tc.name;
+list.appendChild(li);
+});
+}
+
+function runQA() {
+testCases.forEach(tc => {
+// Simulate QA: pass if name length is even
+tc.passed = (tc.name.length % 2 === 0);
+});
+showResults();
+}
+
+function showResults() {
+const resultsDiv = document.getElementById('results');
+resultsDiv.innerHTML = '<h2>QA Test Results</h2>';
+testCases.forEach(tc => {
+const p = document.createElement('p');
+p.textContent = `Test: ${tc.name} - ${tc.passed ? 'Passed' : 'Failed'}`;
+resultsDiv.appendChild(p);
+});
+}
+
